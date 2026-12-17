@@ -1,0 +1,7 @@
+.DS_Store
+*.log
+
+/.idea/
+/artifacts/
+/cache/
+/node_modules/

@@ -1,0 +1,214 @@
+[
+  {
+    "name": "portal",
+    "label": null,
+    "domain": "sources.tornadocash.eth",
+    "type": "static",
+    "source": "Rendered deterministically from decentralized-sources/portal/index.md",
+    "changes": "Self-contained HTML guide rendered from decentralized-sources/portal/index.md (replaces legacy Typora export with external Google Fonts; includes tornado-relayer and its dependencies).",
+    "cid": "bafybeido45p3y4ap2f6flvwcvksq2kwlle33uotayfsz5xlb2flkwt7bqa",
+    "contenthash": "0xe301017012206ee75fbc700fd17c55d6c2aaa50d2acb5937ba3a60c1659edd61d156ab4fe180"
+  },
+  {
+    "name": "decentralized-sources",
+    "label": "decentralized-sources",
+    "domain": "decentralized-sources.sources.tornadocash.eth",
+    "type": "git",
+    "source": "https://github.com/tornado-dao/decentralized-sources @ 64858f1955d204f1cc2f02fa59f5a5b948460d37",
+    "changes": "Rebuilt as a pinned Docker CLI (Node 24 + Git + Kubo v0.29.0) for cloning, deterministic bare-repo/CAR packing, verification, gitconfig generation, pinning, and portal rendering across all 15 repos.",
+    "cid": "bafybeia2raao6yaq2xvbzng2oue5hksiz3jlch7lo47em7vsg6n3r4ppv4",
+    "contenthash": "0xe301017012201a8800ef6010d5ea1cb4da7509d3aa48ced2b11feb773e467eb2379bb8f1efaf",
+    "refs": {
+      "main": "5b005269d6a484a5bf0d4f732a11bcdfae800d97"
+    }
+  },
+  {
+    "name": "tornado-ipfs-ui",
+    "label": "tornado-ipfs-ui",
+    "domain": "tornado-ipfs-ui.sources.tornadocash.eth",
+    "type": "git",
+    "source": "https://github.com/torndao777-eng/tornado-ipfs-ui @ 618463d857bd7e203ee53c3905ecf5865aa7348c",
+    "changes": "Updated Dockerfile to clone classic-ui from classic-ui.sources.tornadocash.eth.limo via Dumb HTTP.",
+    "cid": "bafybeigphufovvinrykzjgjj6kqb764dbktm62yw5sonsh5uthzwz3jkvu",
+    "contenthash": "0xe30101701220cf3d0aead50d8e15949929f2a01ffb830aa6cf6b16ec9cd91fb499f36ced2aad",
+    "refs": {
+      "main": "f742b723200d40fb324147e9cd30a52cfac65530"
+    }
+  },
+  {
+    "name": "classic-ui",
+    "label": "classic-ui",
+    "domain": "classic-ui.sources.tornadocash.eth",
+    "type": "git",
+    "source": "https://github.com/torndao777-eng/classic-ui @ 4b1fbc421fbee5b9450e61f455c47686d70bb18a (Proposal #75)",
+    "changes": "No UI code changes. Removed .npmrc, repointed 4 @tornado/* deps to *.sources.tornadocash.eth.limo, regenerated yarn.lock.",
+    "cid": "bafybeihjj5l42s24pflebaxiwnbkju7wqkifsfk74yqjj3byxolgrozv5m",
+    "contenthash": "0xe30101701220e94f57cd4b5c79564082e8b342a4d3f6829059155fe62094ec38bb9668bb35eb",
+    "refs": {
+      "development": "20a68d30fa3d74260d3525f0d9af98bab0452c0f"
+    }
+  },
+  {
+    "name": "tornado-cli",
+    "label": "tornado-cli",
+    "domain": "tornado-cli.sources.tornadocash.eth",
+    "type": "git",
+    "source": "https://github.com/tornado-dao/tornado-cli @ dcfa120d172d2dce4b543f9febe49b6b1c807c03",
+    "changes": "No CLI logic changes. Removed .npmrc, repointed 5 @tornado/* deps to *.sources.tornadocash.eth.limo, regenerated package-lock.json, updated Dockerfile.",
+    "cid": "bafybeidha7m2ynaana45b32zdey4gftjbqhbnti2ckzwokmz5ufea2kbae",
+    "contenthash": "0xe301017012206707d9ac34006839d0ef591931c316690c0e16cd1a12b3672999ed0a40694101",
+    "refs": {
+      "master": "85f3ca382f9d2ee87a95367f1c6348a64b6e120e"
+    }
+  },
+  {
+    "name": "tornado-relayer",
+    "label": "tornado-relayer",
+    "domain": "tornado-relayer.sources.tornadocash.eth",
+    "type": "git",
+    "source": "https://github.com/tornado-dao/tornado-relayer (main @ de05a8b64b65c12243db0ef872d9f33e245a6471; mainnet-v4 @ 89367a8b437b5ece5be7d62a80d130e51e3ac87e; sidechain-v5 @ 1705dd1ce2e9ad4376aca754abd4ea0cafa590bc)",
+    "changes": "No relayer logic changes. main: repointed install.sh to tornado-relayer.sources.tornadocash.eth.limo (excluded Nova). mainnet-v4 & sidechain-v5: removed .npmrc, repointed @tornado/* deps to *.sources.tornadocash.eth.limo, regenerated yarn.lock.",
+    "cid": "bafybeifif5gqdwdqtctfhdedzr34yvdglligkrt7bi2wa5xgqnqoelabr4",
+    "contenthash": "0xe30101701220a82f4d01d87098a6538c83cc77cc54665ad065467f0a356076e68360e22c018f",
+    "refs": {
+      "main": "0a5c841fbff23abf18fd62c0d622288f001bf739",
+      "mainnet-v4": "bbc6e89e59788d17504e1e35b6210c85e6aba52e",
+      "sidechain-v5": "485ddd27851ee949d385b1feedeb1168abb62fad"
+    }
+  },
+  {
+    "name": "snarkjs",
+    "label": "snarkjs",
+    "domain": "snarkjs.sources.tornadocash.eth",
+    "type": "git",
+    "source": "https://codeberg.org/torndao/snarkjs @ 1c533b9248d48521773c37bbcbc41341c453be38",
+    "changes": "Removed Codeberg .npmrc.",
+    "cid": "bafybeids2dpoxiio6giqrj6woh6ehmjv36zfb2is4s73epstyhtvid6mvi",
+    "contenthash": "0xe3010170122072d0deeba10ef19108a7d671fc43b135dfb250e912e4bfb23e53c1e7540fccaa",
+    "refs": {
+      "master": "6cbae26ec8031a3526526ea2a102a7f94283dc0b"
+    }
+  },
+  {
+    "name": "websnark",
+    "label": "websnark",
+    "domain": "websnark.sources.tornadocash.eth",
+    "type": "git",
+    "source": "https://codeberg.org/torndao/websnark @ 269a509237f7d6d8d7e54dc1ea0dbd092440305a",
+    "changes": "Removed .npmrc; repointed @tornado/snarkjs to snarkjs.sources.tornadocash.eth.limo.",
+    "cid": "bafybeifrvldjyek4fam62dfw2jcvpihgwt4g34okwerzwe5pkmsgpemi7u",
+    "contenthash": "0xe30101701220b1aac69c115c2819ed0cb6d24557a0e6b4f86df1cab1239b13af5324679188fd",
+    "refs": {
+      "master": "9dabc10e5bf0cdd19c6024cc242c5775024eeb11"
+    }
+  },
+  {
+    "name": "circomlib",
+    "label": "circomlib",
+    "domain": "circomlib.sources.tornadocash.eth",
+    "type": "git",
+    "source": "https://codeberg.org/torndao/circomlib @ d4e6ae8fb71fb6439c73afc1fbc63dd41c3b7cd0",
+    "changes": "Removed .npmrc; repointed @tornado/snarkjs to snarkjs.sources.tornadocash.eth.limo.",
+    "cid": "bafybeif4wwlkwss7nmacmbztoyd257njxmxjahwphfr2i5gvy4qfkwt2py",
+    "contenthash": "0xe30101701220bcb596ab4a5f6b002607337607aefda9bb2e901ecf3963a474d5c720555a7a7e",
+    "refs": {
+      "master": "af73a3e8dad1fbf22f57a81ce648a5c2c47551f8"
+    }
+  },
+  {
+    "name": "fixed-merkle-tree",
+    "label": "fixed-merkle-tree",
+    "domain": "fixed-merkle-tree.sources.tornadocash.eth",
+    "type": "git",
+    "source": "https://codeberg.org/torndao/fixed-merkle-tree (master @ ee3cb97cc628d9dca59855f951425a8463630ecd; 0.6.1 @ d96a6adc1adebfbcad8a54df7c19ac0a65e64bba; 0.4.0 @ c79653ccba506273cd1093a79a6a92889230ad69)",
+    "changes": "master: removed .npmrc and prepare script (lib/ already committed). 0.6.1 & 0.4.0: removed .npmrc; repointed @tornado/circomlib and @tornado/snarkjs.",
+    "cid": "bafybeibixlvjiq36mqfknyln4x4ucwc7tjshez6qhn7rosoca6u756q64m",
+    "contenthash": "0xe3010170122028baea94437e640aa6e16de5f941585f9a647267d03b7f1749c207a9fefa1ee3",
+    "refs": {
+      "master": "34b8e06af4fbd216e4b54126f96404d5e52c7dd3",
+      "0.6.1": "99ae573ef5d54380e8dbf8853b458e7e92c28cf0",
+      "0.4.0": "5cbd7620b6b48a98c01a66678558fea7a1ed540a"
+    }
+  },
+  {
+    "name": "gas-price-oracle",
+    "label": "gas-price-oracle",
+    "domain": "gas-price-oracle.sources.tornadocash.eth",
+    "type": "git",
+    "source": "https://codeberg.org/torndao/gas-price-oracle @ 7109186f328c20a0eaf149bfe22137ee05a51731",
+    "changes": "Removed .npmrc and prepare script; committed compiled lib/.",
+    "cid": "bafybeicppose2jufkmvbzcldahqpexq57gzre2vieqbvibsty753zeq36y",
+    "contenthash": "0xe301017012204f7ba44d2685532a1c896301e0f25e1df9b3126aa82403540653c7fbbc921bf6",
+    "refs": {
+      "master": "d841b82c650e45f94ad47b44b8e9fc58ab1adc11"
+    }
+  },
+  {
+    "name": "tornado-config",
+    "label": "tornado-config",
+    "domain": "tornado-config.sources.tornadocash.eth",
+    "type": "git",
+    "source": "https://codeberg.org/torndao/tornado-config (main @ 66ca262edf308982eb48de278f12b4d9f062ebba; 1.0.8 @ ba385b7da9eccd67a2b3f05fb305aab4898d33c2)",
+    "changes": "main: removed .npmrc; committed compiled lib/. 1.0.8: unchanged upstream JS config (needed by tornado-relayer).",
+    "cid": "bafybeiblktizh46cbtjpi6e56ilb47a6uhshzowtl6p237bhstbfyqmcau",
+    "contenthash": "0xe301017012202b54d193f3c20cd2f4789df2161e7c1ea1e47cbad35f9fadfc2794c25c418205",
+    "refs": {
+      "main": "ca5977955f157935c52facef0d1d028da82f8dfb",
+      "1.0.8": "ba385b7da9eccd67a2b3f05fb305aab4898d33c2"
+    }
+  },
+  {
+    "name": "tornado-oracles",
+    "label": "tornado-oracles",
+    "domain": "tornado-oracles.sources.tornadocash.eth",
+    "type": "git",
+    "source": "https://codeberg.org/torndao/tornado-oracles (main @ 6c8034659d2a60f6328554fb78d87a80304b9c42; v2.1.0 @ ae9b15b7ed0554e2ae97c443f0a42ac73eea1113; v1.2.2 @ de369f405c6838d3622362ce6d83c9039ab4acc7)",
+    "changes": "main, v2.1.0, v1.2.2: removed .npmrc and prepare script, repointed @tornado/* deps, committed compiled lib/.",
+    "cid": "bafybeic4ejsykt3ctdvajobsycdtza63hv25fhhb47u7t4peskueo4vw7u",
+    "contenthash": "0xe301017012205c2265854f6298ea04b832c0873c83db3d75d29ce1e7e9f9f1e492a84772b6fd",
+    "refs": {
+      "main": "5bd97a9a0ceacf495c5240070d264d875fd1bca7",
+      "v2.1.0": "5ef87b01707d270ac4a26680fa4d8b5e908a7fc0",
+      "v1.2.2": "ad565443277d602dd2e86f4e90a0e9bbf08b4547"
+    }
+  },
+  {
+    "name": "tx-manager",
+    "label": "tx-manager",
+    "domain": "tx-manager.sources.tornadocash.eth",
+    "type": "git",
+    "source": "https://codeberg.org/torndao/tx-manager @ 291177a1213244befa35bf38c004a9be055775c4",
+    "changes": "Removed .npmrc; repointed @tornado/gas-price-oracle to gas-price-oracle.sources.tornadocash.eth.limo; regenerated yarn.lock.",
+    "cid": "bafybeidceaxs6cy4xu3zpqgo63ulrp5vp5gmiqpss5lttz6ouleoijprwm",
+    "contenthash": "0xe3010170122062202f2f0b1cbd3797c0cef6e8b8bfb57f4cc441f2975739e7cea2c8e425f1b3",
+    "refs": {
+      "master": "b2363e31eb03793742d3c52c116619f93a1bf4cc"
+    }
+  },
+  {
+    "name": "tornado-trees",
+    "label": "tornado-trees",
+    "domain": "tornado-trees.sources.tornadocash.eth",
+    "type": "git",
+    "source": "https://codeberg.org/torndao/tornado-trees @ dccc6b0a66cef7846f739a165158ee0d11cf22d9",
+    "changes": "Removed .npmrc; repointed @tornado/circomlib and @tornado/fixed-merkle-tree to *.sources.tornadocash.eth.limo; regenerated yarn.lock.",
+    "cid": "bafybeihmajwlpi4szifvu5kvzyu4wlhi36wjyokx6yb32qupogumg3udum",
+    "contenthash": "0xe30101701220ec026cb7a392ca0b5a7555ce29cb2ce8dfac9c3957f603bd428f71a8c36e83a3",
+    "refs": {
+      "master": "dda885535c78e0cacdbc5bc4886a7f9c7ecc5fc2"
+    }
+  },
+  {
+    "name": "anonymity-mining",
+    "label": "anonymity-mining",
+    "domain": "anonymity-mining.sources.tornadocash.eth",
+    "type": "git",
+    "source": "https://codeberg.org/torndao/anonymity-mining @ e015a1182e2cf7a704f348031a7affb3d5761ebb",
+    "changes": "Removed .npmrc; repointed 5 @tornado/* deps to *.sources.tornadocash.eth.limo; regenerated yarn.lock.",
+    "cid": "bafybeie44ywsovwbwkuzot5bzpsa7lhduis3wrqqf5nwhebzydjvghnp7u",
+    "contenthash": "0xe301017012209ce62d2756c1b2a9974fa1cbe40face3a225bb46102f5b639039c0d3531daffd",
+    "refs": {
+      "v2": "cf4476851c2c307a6b872678a322957437e654c9"
+    }
+  }
+]

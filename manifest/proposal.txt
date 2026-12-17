@@ -1,0 +1,110 @@
+Decentralize Core Source Code Hosting on IPFS & ENS (sources.tornadocash.eth)
+
+1. BACKGROUND & SCOPE
+Tornado Cash's core repositories (classic-ui, tornado-cli, tornado-relayer) and their @tornado/* dependencies no longer have a dedicated maintainer team, leaving community forks scattered across GitHub and Codeberg with no canonical DAO-owned upstream.
+
+This proposal moves the core repositories (classic-ui, tornado-cli, tornado-relayer), their 10 @tornado/* dependencies, and the build/verification tools (decentralized-sources, tornado-ipfs-ui) onto IPFS + ENS under sources.tornadocash.eth, so anyone can clone via https://<repo>.sources.tornadocash.eth.limo and submit future updates through governance. Non-core repositories (e.g., Nova, subgraphs) are excluded from this proposal.
+
+2. ENS RECORDS & CHANGES
+- sources.tornadocash.eth
+  Source:  Rendered deterministically from decentralized-sources/portal/index.md
+  Changes: Self-contained HTML guide rendered from decentralized-sources/portal/index.md (replaces legacy Typora export with external Google Fonts; includes tornado-relayer and its dependencies).
+  CIDv1:   bafybeido45p3y4ap2f6flvwcvksq2kwlle33uotayfsz5xlb2flkwt7bqa
+
+- decentralized-sources.sources.tornadocash.eth
+  Source:  https://github.com/tornado-dao/decentralized-sources @ 64858f1955d204f1cc2f02fa59f5a5b948460d37
+  Commits: main=5b005269d6a484a5bf0d4f732a11bcdfae800d97
+  Changes: Rebuilt as a pinned Docker CLI (Node 24 + Git + Kubo v0.29.0) for cloning, deterministic bare-repo/CAR packing, verification, gitconfig generation, pinning, and portal rendering across all 15 repos.
+  CIDv1:   bafybeia2raao6yaq2xvbzng2oue5hksiz3jlch7lo47em7vsg6n3r4ppv4
+
+- tornado-ipfs-ui.sources.tornadocash.eth
+  Source:  https://github.com/torndao777-eng/tornado-ipfs-ui @ 618463d857bd7e203ee53c3905ecf5865aa7348c
+  Commits: main=f742b723200d40fb324147e9cd30a52cfac65530
+  Changes: Updated Dockerfile to clone classic-ui from classic-ui.sources.tornadocash.eth.limo via Dumb HTTP.
+  CIDv1:   bafybeigphufovvinrykzjgjj6kqb764dbktm62yw5sonsh5uthzwz3jkvu
+
+- classic-ui.sources.tornadocash.eth
+  Source:  https://github.com/torndao777-eng/classic-ui @ 4b1fbc421fbee5b9450e61f455c47686d70bb18a (Proposal #75)
+  Commits: development=20a68d30fa3d74260d3525f0d9af98bab0452c0f
+  Changes: No UI code changes. Removed .npmrc, repointed 4 @tornado/* deps to *.sources.tornadocash.eth.limo, regenerated yarn.lock.
+  CIDv1:   bafybeihjj5l42s24pflebaxiwnbkju7wqkifsfk74yqjj3byxolgrozv5m
+
+- tornado-cli.sources.tornadocash.eth
+  Source:  https://github.com/tornado-dao/tornado-cli @ dcfa120d172d2dce4b543f9febe49b6b1c807c03
+  Commits: master=85f3ca382f9d2ee87a95367f1c6348a64b6e120e
+  Changes: No CLI logic changes. Removed .npmrc, repointed 5 @tornado/* deps to *.sources.tornadocash.eth.limo, regenerated package-lock.json, updated Dockerfile.
+  CIDv1:   bafybeidha7m2ynaana45b32zdey4gftjbqhbnti2ckzwokmz5ufea2kbae
+
+- tornado-relayer.sources.tornadocash.eth
+  Source:  https://github.com/tornado-dao/tornado-relayer (main @ de05a8b64b65c12243db0ef872d9f33e245a6471; mainnet-v4 @ 89367a8b437b5ece5be7d62a80d130e51e3ac87e; sidechain-v5 @ 1705dd1ce2e9ad4376aca754abd4ea0cafa590bc)
+  Commits: main=0a5c841fbff23abf18fd62c0d622288f001bf739, mainnet-v4=bbc6e89e59788d17504e1e35b6210c85e6aba52e, sidechain-v5=485ddd27851ee949d385b1feedeb1168abb62fad
+  Changes: No relayer logic changes. main: repointed install.sh to tornado-relayer.sources.tornadocash.eth.limo (excluded Nova). mainnet-v4 & sidechain-v5: removed .npmrc, repointed @tornado/* deps to *.sources.tornadocash.eth.limo, regenerated yarn.lock.
+  CIDv1:   bafybeifif5gqdwdqtctfhdedzr34yvdglligkrt7bi2wa5xgqnqoelabr4
+
+- snarkjs.sources.tornadocash.eth
+  Source:  https://codeberg.org/torndao/snarkjs @ 1c533b9248d48521773c37bbcbc41341c453be38
+  Commits: master=6cbae26ec8031a3526526ea2a102a7f94283dc0b
+  Changes: Removed Codeberg .npmrc.
+  CIDv1:   bafybeids2dpoxiio6giqrj6woh6ehmjv36zfb2is4s73epstyhtvid6mvi
+
+- websnark.sources.tornadocash.eth
+  Source:  https://codeberg.org/torndao/websnark @ 269a509237f7d6d8d7e54dc1ea0dbd092440305a
+  Commits: master=9dabc10e5bf0cdd19c6024cc242c5775024eeb11
+  Changes: Removed .npmrc; repointed @tornado/snarkjs to snarkjs.sources.tornadocash.eth.limo.
+  CIDv1:   bafybeifrvldjyek4fam62dfw2jcvpihgwt4g34okwerzwe5pkmsgpemi7u
+
+- circomlib.sources.tornadocash.eth
+  Source:  https://codeberg.org/torndao/circomlib @ d4e6ae8fb71fb6439c73afc1fbc63dd41c3b7cd0
+  Commits: master=af73a3e8dad1fbf22f57a81ce648a5c2c47551f8
+  Changes: Removed .npmrc; repointed @tornado/snarkjs to snarkjs.sources.tornadocash.eth.limo.
+  CIDv1:   bafybeif4wwlkwss7nmacmbztoyd257njxmxjahwphfr2i5gvy4qfkwt2py
+
+- fixed-merkle-tree.sources.tornadocash.eth
+  Source:  https://codeberg.org/torndao/fixed-merkle-tree (master @ ee3cb97cc628d9dca59855f951425a8463630ecd; 0.6.1 @ d96a6adc1adebfbcad8a54df7c19ac0a65e64bba; 0.4.0 @ c79653ccba506273cd1093a79a6a92889230ad69)
+  Commits: master=34b8e06af4fbd216e4b54126f96404d5e52c7dd3, 0.6.1=99ae573ef5d54380e8dbf8853b458e7e92c28cf0, 0.4.0=5cbd7620b6b48a98c01a66678558fea7a1ed540a
+  Changes: master: removed .npmrc and prepare script (lib/ already committed). 0.6.1 & 0.4.0: removed .npmrc; repointed @tornado/circomlib and @tornado/snarkjs.
+  CIDv1:   bafybeibixlvjiq36mqfknyln4x4ucwc7tjshez6qhn7rosoca6u756q64m
+
+- gas-price-oracle.sources.tornadocash.eth
+  Source:  https://codeberg.org/torndao/gas-price-oracle @ 7109186f328c20a0eaf149bfe22137ee05a51731
+  Commits: master=d841b82c650e45f94ad47b44b8e9fc58ab1adc11
+  Changes: Removed .npmrc and prepare script; committed compiled lib/.
+  CIDv1:   bafybeicppose2jufkmvbzcldahqpexq57gzre2vieqbvibsty753zeq36y
+
+- tornado-config.sources.tornadocash.eth
+  Source:  https://codeberg.org/torndao/tornado-config (main @ 66ca262edf308982eb48de278f12b4d9f062ebba; 1.0.8 @ ba385b7da9eccd67a2b3f05fb305aab4898d33c2)
+  Commits: main=ca5977955f157935c52facef0d1d028da82f8dfb, 1.0.8=ba385b7da9eccd67a2b3f05fb305aab4898d33c2
+  Changes: main: removed .npmrc; committed compiled lib/. 1.0.8: unchanged upstream JS config (needed by tornado-relayer).
+  CIDv1:   bafybeiblktizh46cbtjpi6e56ilb47a6uhshzowtl6p237bhstbfyqmcau
+
+- tornado-oracles.sources.tornadocash.eth
+  Source:  https://codeberg.org/torndao/tornado-oracles (main @ 6c8034659d2a60f6328554fb78d87a80304b9c42; v2.1.0 @ ae9b15b7ed0554e2ae97c443f0a42ac73eea1113; v1.2.2 @ de369f405c6838d3622362ce6d83c9039ab4acc7)
+  Commits: main=5bd97a9a0ceacf495c5240070d264d875fd1bca7, v2.1.0=5ef87b01707d270ac4a26680fa4d8b5e908a7fc0, v1.2.2=ad565443277d602dd2e86f4e90a0e9bbf08b4547
+  Changes: main, v2.1.0, v1.2.2: removed .npmrc and prepare script, repointed @tornado/* deps, committed compiled lib/.
+  CIDv1:   bafybeic4ejsykt3ctdvajobsycdtza63hv25fhhb47u7t4peskueo4vw7u
+
+- tx-manager.sources.tornadocash.eth
+  Source:  https://codeberg.org/torndao/tx-manager @ 291177a1213244befa35bf38c004a9be055775c4
+  Commits: master=b2363e31eb03793742d3c52c116619f93a1bf4cc
+  Changes: Removed .npmrc; repointed @tornado/gas-price-oracle to gas-price-oracle.sources.tornadocash.eth.limo; regenerated yarn.lock.
+  CIDv1:   bafybeidceaxs6cy4xu3zpqgo63ulrp5vp5gmiqpss5lttz6ouleoijprwm
+
+- tornado-trees.sources.tornadocash.eth
+  Source:  https://codeberg.org/torndao/tornado-trees @ dccc6b0a66cef7846f739a165158ee0d11cf22d9
+  Commits: master=dda885535c78e0cacdbc5bc4886a7f9c7ecc5fc2
+  Changes: Removed .npmrc; repointed @tornado/circomlib and @tornado/fixed-merkle-tree to *.sources.tornadocash.eth.limo; regenerated yarn.lock.
+  CIDv1:   bafybeihmajwlpi4szifvu5kvzyu4wlhi36wjyokx6yb32qupogumg3udum
+
+- anonymity-mining.sources.tornadocash.eth
+  Source:  https://codeberg.org/torndao/anonymity-mining @ e015a1182e2cf7a704f348031a7affb3d5761ebb
+  Commits: v2=cf4476851c2c307a6b872678a322957437e654c9
+  Changes: Removed .npmrc; repointed 5 @tornado/* deps to *.sources.tornadocash.eth.limo; regenerated yarn.lock.
+  CIDv1:   bafybeie44ywsovwbwkuzot5bzpsa7lhduis3wrqqf5nwhebzydjvghnp7u
+
+3. VERIFICATION
+Clone decentralized-sources and verify Git diffs and byte-for-byte CIDv1 reproducibility via Docker:
+
+  git clone https://ipfs.orbitor.dev/ipfs/bafybeia2raao6yaq2xvbzng2oue5hksiz3jlch7lo47em7vsg6n3r4ppv4 decentralized-sources
+  cd decentralized-sources
+  docker build --platform=linux/amd64 -t tornado-decentralized-sources .
+  docker run --rm --platform=linux/amd64 tornado-decentralized-sources verify classic-ui --cid bafybeihjj5l42s24pflebaxiwnbkju7wqkifsfk74yqjj3byxolgrozv5m --no-base
